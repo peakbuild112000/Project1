@@ -34,6 +34,9 @@ var _winner_panel: PanelContainer
 var _winner_title: Label
 var _winner_details: Label
 var _winner_hint: Label
+var _progress: Control
+var _confetti: Control
+var _confetti_played := false
 
 var _local_climber: Node = null
 var _events: Array = []
@@ -60,8 +63,12 @@ func _ready() -> void:
 	_build_bars()
 	_build_banners()
 	_build_leaderboard()
+	_progress = load("res://scripts/ui/race_progress.gd").new()
+	_ui.add_child(_progress)
 	_build_message_feeds()
 	_build_winner_overlay()
+	_confetti = load("res://scripts/ui/winner_confetti.gd").new()
+	_ui.add_child(_confetti)
 
 
 static func _arg_count(node: Object, signal_name: StringName) -> int:
@@ -380,7 +387,14 @@ func update_state(state: Dictionary) -> void:
 	else:
 		_countdown_label.visible = false
 	_fill_leaderboards(players, local_id)
+	if _progress != null:
+		_progress.call("update_state", state)
 	_update_winner(state, players)
+	if phase == 2 and not _confetti_played:
+		_confetti_played = true
+		_confetti.call("burst")
+	elif phase != 2:
+		_confetti_played = false
 
 
 func _fill_leaderboards(players: Array, local_id: int) -> void:

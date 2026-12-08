@@ -47,6 +47,8 @@ func _ready() -> void:
 		_local_id = 1
 	_setup_environment()
 	_setup_light()
+	var speed_lines: Control = load("res://scripts/ui/speed_lines.gd").new()
+	hud.add_child(speed_lines)
 	if level.has_method("generate"):
 		# The host picks one seed and sends it with the match-start RPC. Every
 		# peer therefore builds the same procedural mountain instead of diverging
@@ -240,6 +242,10 @@ func _on_player_entered(node: Node) -> void:
 	if pid <= 0 or _climbers.has(pid):
 		return
 	_climbers[pid] = node
+	if pid != _local_id:
+		var marker: Node3D = load("res://scripts/game/rival_marker.gd").new()
+		marker.set("target", node)
+		add_child(marker)
 	if not _players_state.has(pid):
 		var name_value: Variant = node.get("display_name")
 		_players_state[pid] = _new_player_state(pid, str(name_value), Color(0.72, 0.82, 1.0))
