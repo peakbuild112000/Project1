@@ -149,7 +149,6 @@ func join_web_room(p_player_name: String, p_signal_url: String, p_room: String) 
 
 
 
-
 func start_match() -> void:
 	if not is_host or not multiplayer.is_server() or _match_starting:
 		return

@@ -936,3 +936,28 @@ the four spawns sit within 2 m of `(0, 3.05, 16)`. `_build_shaft_route()` places
 56 spiral grips from 4 m to 141 m so the race starts inside the mountain and
 climbs its central shaft to the existing summit platform. Validation checks the
 centre coordinates, the 1 m floor and a continuous grip ladder to 138 m.
+
+## 42. Spawn was enclosed in a dome with no exit
+
+**Symptom**
+
+Racers spawned at the base centre inside a bowl of towering walls, like a dome,
+with no obvious way out.
+
+**Cause**
+
+The `SHAFT_RADIUS = 5` crater was a closed well: the height field was forced to
+1 m inside it and rose to the full mountain profile a few metres away. The
+front-face grips were placed inside that bowl, and the camera faced `+Z`, away
+from the near face.
+
+**Fix**
+
+`_height_at()` now opens the bowl toward the near face. The exit is fully
+cleared for `|x| < 8` (fading to 13) and `z < 11` (fading to 13), with a floor
+that ramps from `2.2` at the pad to `1.0` outside, so racers can walk out.
+The thirteen `EntranceHold` grips and `_entrance_z_for_height()` were removed
+because the front wall no longer exists. Procedural holds, ribs and boulders
+skip the wider exit corridor, and `START_YAW` is `0` so the racer faces the
+opening. Smoke validation walks the exit centre from `z = 10` to `z = -4`,
+checking a floor below 3 m, no step above 2.5 m and no generated wall.

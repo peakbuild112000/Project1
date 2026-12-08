@@ -11,9 +11,9 @@ class_name PlayerCamera
 @export var head_height: float = 0.95
 @export var fall_fov_boost: float = 14.0
 
-## The racers start on the near side of the mountain, so spawn facing +Z toward
-## the summit instead of the empty space behind the start pad.
-const START_YAW := PI
+## Racers start at the base centre facing -Z, toward the front exit carved out
+## of the spawn bowl.
+const START_YAW := 0.0
 ## Racers start at the base centre, directly under the summit, so the view
 ## begins tilted up toward the first grips of the central shaft.
 const START_PITCH_DEG := 35.0

@@ -99,27 +99,23 @@ func _initialize() -> void:
 		var height := float(level_node.call("_height_at", 0.0, z))
 		check(absf(height - last_height) < 20.0, "Unclimbable wall in the entrance at z=%d" % int(z))
 		last_height = height
-	var holds: Array[Node] = []
-	for child in level_node.get_children():
-		if str(child.name).begins_with("EntranceHold_"):
-			holds.append(child)
-	check(holds.size() >= 10, "Entrance route has too few guaranteed grips")
-	holds.sort_custom(func(a: Node, b: Node) -> bool:
-		return (a as Node3D).position.y < (b as Node3D).position.y)
-	var previous_y := 3.05
-	for hold in holds:
-		var hold_pos: Vector3 = (hold as Node3D).position
-		check(hold_pos.y - previous_y <= 6.0, "Entrance route has an unreachable vertical gap")
-		previous_y = hold_pos.y
+	var last_exit_height := float(level_node.call("_height_at", 0.0, 10.0))
+	check(last_exit_height <= 3.0, "Exit floor at the spawn is too high")
+	for step in range(1, 8):
+		var exit_z := 10.0 - float(step) * 2.0
+		var exit_height := float(level_node.call("_height_at", 0.0, exit_z))
+		check(exit_height <= 3.0, "Exit is blocked at z=%d" % int(exit_z))
+		check(absf(exit_height - last_exit_height) < 2.5, "Exit has a step at z=%d" % int(exit_z))
+		last_exit_height = exit_height
 	for child in level_node.get_children():
 		if not (child is StaticBody3D):
 			continue
 		var child_name := str(child.name)
-		if child_name == "ProceduralMountain" or child_name == "StartPad" or child_name.begins_with("EntranceHold_") or child_name.begins_with("EntranceRest_"):
+		if child_name == "ProceduralMountain":
 			continue
 		var block_pos: Vector3 = (child as StaticBody3D).position
 		check(not (absf(block_pos.x) < 8.0 and block_pos.z > -2.0 and block_pos.z < 12.0 and block_pos.y < 34.0),
-			"A generated wall blocks the entrance: %s" % child_name)
+			"A generated wall blocks the exit: %s" % child_name)
 	var shaft_holds: Array[Node] = []
 	for child in level_node.get_children():
 		if str(child.name).begins_with("ShaftHold_"):

@@ -189,12 +189,13 @@ player count only.
 - `_build_base()` creates a flat start pad named `StartPad` at the exact base
   centre `(0, 2.0, 16)`, with four spawn slots within 2 m of `(0, 3.05, 16)`.
   `_height_at()` carves a `SHAFT_RADIUS = 5` crater so that centre is the lowest
-  point (1 m) inside the mountain. `_build_shaft_route()` adds 56 spiral grips
-  from 4 m to 141 m so racers climb from the base centre to the summit platform.
-  The front-face corridor and its thirteen `_entrance_z_for_height()` grips stay
-  as an alternate route; procedural ledges, ribs, overhangs and boulders skip
-  `|x| < 8`, `z < 12`, `y < 42`. The camera starts at `START_YAW = PI` with
-  `START_PITCH_DEG = 35`, looking up the shaft toward the summit.
+  point (1 m) inside the mountain, then opens a wide front exit: its floor ramps
+  from `2.2` at the pad down to `1.0` outside, with full clearing for
+  `|x| < 8` (fading to 13) and `z < 11` (fading to 13). `_build_shaft_route()`
+  adds 56 spiral grips from 4 m to 141 m so racers climb from the base centre to
+  the summit platform. Procedural ledges, ribs, overhangs and boulders skip the
+  exit corridor (`|x| < 13`, `z < 12`, `y < 42`). The camera starts at
+  `START_YAW = 0` with `START_PITCH_DEG = 35`, facing the exit.
 - `_build_props()` places four trampolines at 28 m, 68 m, 96 m and 132 m.
   `_build_items()` places two jetpacks at 16 m and 82 m.
 - Checkpoints are at 26 m, 64 m and 104 m; `get_checkpoint_position(height)`

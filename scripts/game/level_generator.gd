@@ -67,7 +67,6 @@ func generate(match_seed: int) -> void:
 	_build_materials()
 	_build_base()
 	_build_mountain_surface()
-	_build_start_holds()
 	_build_shaft_route()
 	_build_mountain_routes()
 	_build_difficult_pillar()
@@ -178,24 +177,6 @@ func _build_base() -> void:
 		spawn_points.append(Vector3(offset.x, 3.05, MOUNTAIN_CENTER_Z + offset.z))
 
 
-func _build_start_holds() -> void:
-	## Guaranteed, evenly spaced grips up the front face. The procedural route
-	## starts higher up and its ribs used to wall off this entrance corridor.
-	for i in range(13):
-		var target_y := 2.5 + float(i) * 2.5
-		var x := -1.3 if i % 2 == 0 else 1.3
-		var z := _entrance_z_for_height(x, target_y)
-		var hold := Vector3(x, _height_at(x, z) + 0.7, z)
-		var body := _add_box(hold, Vector3(3.4, 0.5, 1.8), _hold_material)
-		body.name = "EntranceHold_%d" % i
-		if i % 3 == 2:
-			var rest := _add_box(
-				hold + Vector3(0.0, 0.4, 1.1),
-				Vector3(3.0, 0.4, 1.5), _accent_material
-			)
-			rest.name = "EntranceRest_%d" % i
-
-
 func _build_shaft_route() -> void:
 	## The spawn is inside the mountain, so a spiral of grips climbs the central
 	## shaft from the base pad all the way to the summit platform.
@@ -210,17 +191,6 @@ func _build_shaft_route() -> void:
 		if i % 6 == 5:
 			var rest := _add_box(pos + Vector3(0.0, 0.4, 0.0), Vector3(3.0, 0.4, 2.2), _accent_material, null, rotation)
 			rest.name = "ShaftRest_%d" % i
-
-
-func _entrance_z_for_height(x: float, target_y: float) -> float:
-	## First z on the near face where the terrain reaches `target_y`.
-	var best_z := 2.0
-	for step in range(0, 49):
-		var z := -2.0 + float(step) * 0.25
-		if _height_at(x, z) >= target_y:
-			return z
-		best_z = z
-	return best_z
 
 
 func _height_at(x: float, z: float) -> float:
@@ -247,6 +217,14 @@ func _height_at(x: float, z: float) -> float:
 	# a spiral of holds from there up to the summit platform.
 	var shaft := 1.0 - smoothstep(SHAFT_RADIUS - 1.0, SHAFT_RADIUS + 1.0, distance)
 	height = lerpf(height, 1.0, shaft)
+	# Front exit: open the base bowl toward the near face so racers are not
+	# enclosed by a dome. The floor ramps from the pad down to the outside.
+	var exit_width := 1.0 - smoothstep(8.0, 13.0, absf(dx))
+	var exit_depth := (1.0 - smoothstep(11.0, 13.0, z)) * smoothstep(-3.5, -1.0, z)
+	var exit_mask := exit_width * exit_depth
+	if exit_mask > 0.0:
+		var exit_floor := lerpf(1.0, 2.2, clampf((z - 3.0) / 8.0, 0.0, 1.0))
+		height = lerpf(height, exit_floor, exit_mask)
 	return maxf(1.0, height)
 
 
@@ -339,8 +317,8 @@ func _build_mountain_routes() -> void:
 				angle,
 				rng.randf_range(0.7, 1.9)
 			)
-			# Leave the front entrance corridor clear; _build_start_holds() owns it.
-			if pos.z < 12.0 and absf(pos.x) < 8.0 and pos.y < 42.0:
+			# Leave the front exit corridor clear of generated holds.
+			if pos.z < 12.0 and absf(pos.x) < 13.0 and pos.y < 42.0:
 				continue
 			var width := rng.randf_range(lerpf(4.2, 2.2, difficulty), lerpf(5.4, 3.0, difficulty))
 			var depth := rng.randf_range(lerpf(3.2, 1.6, difficulty), lerpf(4.2, 2.4, difficulty))
@@ -368,7 +346,7 @@ func _build_mountain_routes() -> void:
 		if i % 2 == 1:
 			var rib_angle := base_angle + 0.9
 			var rib := _mountain_point(y - 1.0, rib_angle, 0.2)
-			if rib.z < 12.0 and absf(rib.x) < 8.0 and rib.y < 42.0:
+			if rib.z < 12.0 and absf(rib.x) < 13.0 and rib.y < 42.0:
 				continue
 			_add_box(
 				rib, Vector3(0.65, 6.2, 2.6), _wall_material, null,
@@ -404,8 +382,8 @@ func _build_rocks() -> void:
 		var radius := rng.randf_range(9.0, MOUNTAIN_BASE_RADIUS - 1.0)
 		var x := cos(angle) * radius
 		var z := MOUNTAIN_CENTER_Z + sin(angle) * radius
-		# Keep the whole entrance corridor clear of boulders.
-		if absf(x) < 8.0 and z > -9.0 and z < 12.0:
+		# Keep the whole exit corridor clear of boulders.
+		if absf(x) < 13.0 and z > -9.0 and z < 12.0:
 			continue
 		var rock_point := Vector3(x, _height_at(x, z) + 0.4, z)
 		var holder := _instance_model(MODEL_ROCK)

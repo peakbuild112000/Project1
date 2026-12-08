@@ -13,9 +13,9 @@ func _initialize() -> void:
 		return
 	camera.call("setup_local", true)
 	var spawn_yaw: float = float(camera.get("yaw_rad"))
-	if absf(spawn_yaw - PI) > 0.01:
+	if absf(spawn_yaw) > 0.01:
 		failures += 1
-		push_error("Camera must face the summit at spawn: yaw=%f" % spawn_yaw)
+		push_error("Camera must face the exit at spawn: yaw=%f" % spawn_yaw)
 	camera.set("yaw_rad", 1.234)
 	var before: float = float(camera.get("yaw_rad"))
 	camera.call("_process", 0.016)

@@ -1,9 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://dxjgnmo8oopin"]
 
-[ext_resource type="Script" path="res://scripts/player/climber.gd" id="1_climber"]
-[ext_resource type="Script" path="res://scripts/player/player_camera.gd" id="2_camera"]
-[ext_resource type="Script" path="res://scripts/player/arm_mesh.gd" id="3_arm"]
-[ext_resource type="Script" path="res://scripts/player/ragdoll_rig.gd" id="4_ragdoll"]
+[ext_resource type="Script" uid="uid://dm3st078ki2pv" path="res://scripts/player/climber.gd" id="1_climber"]
+[ext_resource type="Script" uid="uid://dxb47j2bjif2m" path="res://scripts/player/player_camera.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://dnmkgacd7mmgw" path="res://scripts/player/arm_mesh.gd" id="3_arm"]
+[ext_resource type="Script" uid="uid://dkyq2ti6xdj5d" path="res://scripts/player/ragdoll_rig.gd" id="4_ragdoll"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -13,7 +13,6 @@ height = 1.7
 radius = 0.4
 height = 1.7
 radial_segments = 12
-rings = 8
 
 [sub_resource type="SphereMesh" id="SphereMesh_head"]
 radius = 0.28
@@ -27,15 +26,18 @@ height = 0.24
 radial_segments = 10
 rings = 6
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_limb"]
-radius = 0.12
-height = 0.5
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
-radius = 0.24
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+size = Vector3(0.26, 0.16, 0.42)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hips"]
 size = Vector3(0.6, 0.36, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hips"]
+size = Vector3(0.6, 0.36, 0.32)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_limb"]
+radius = 0.12
+height = 0.5
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_limb"]
 radius = 0.12
@@ -43,18 +45,15 @@ height = 0.62
 radial_segments = 8
 rings = 5
 
-[sub_resource type="BoxMesh" id="BoxMesh_hips"]
-size = Vector3(0.6, 0.36, 0.32)
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.24
 
-[sub_resource type="BoxMesh" id="BoxMesh_foot"]
-size = Vector3(0.26, 0.16, 0.42)
-
-[node name="Climber" type="RigidBody3D" node_paths=PackedStringArray("camera_pivot", "left_arm", "right_arm", "ragdoll_rig", "body_mesh", "head_mesh")]
+[node name="Climber" type="RigidBody3D" unique_id=50911053 node_paths=PackedStringArray("camera_pivot", "left_arm", "right_arm", "ragdoll_rig", "body_mesh", "head_mesh")]
+collision_layer = 2
+collision_mask = 5
 mass = 80.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, 0.12, 0)
-collision_layer = 2
-collision_mask = 5
 script = ExtResource("1_climber")
 camera_pivot = NodePath("CameraPivot")
 left_arm = NodePath("LeftArm")
@@ -63,131 +62,125 @@ ragdoll_rig = NodePath("RagdollRig")
 body_mesh = NodePath("Body")
 head_mesh = NodePath("Head")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=604089598]
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=964850225]
 mesh = SubResource("CapsuleMesh_body")
 
-[node name="Head" type="MeshInstance3D" parent="."]
+[node name="Head" type="MeshInstance3D" parent="." unique_id=461186500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
 mesh = SubResource("SphereMesh_head")
 
-[node name="JetpackVisual" type="Node3D" parent="."]
+[node name="JetpackVisual" type="Node3D" parent="." unique_id=1752067166]
 
-[node name="CameraPivot" type="Node3D" parent="."]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1032042556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8798959, 0)
 script = ExtResource("2_camera")
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=386613540]
 
-[node name="LeftArm" type="MeshInstance3D" parent="." node_paths=PackedStringArray("hand_marker")]
+[node name="LeftArm" type="MeshInstance3D" parent="." unique_id=1596749610 node_paths=PackedStringArray("hand_marker")]
 script = ExtResource("3_arm")
 hand_marker = NodePath("HandMarker")
 
-[node name="HandMarker" type="MeshInstance3D" parent="LeftArm"]
+[node name="HandMarker" type="MeshInstance3D" parent="LeftArm" unique_id=1602202094]
 visible = false
 mesh = SubResource("SphereMesh_hand")
 
-[node name="RightArm" type="MeshInstance3D" parent="." node_paths=PackedStringArray("hand_marker")]
+[node name="RightArm" type="MeshInstance3D" parent="." unique_id=1365409715 node_paths=PackedStringArray("hand_marker")]
 script = ExtResource("3_arm")
 hand_marker = NodePath("HandMarker")
 
-[node name="HandMarker" type="MeshInstance3D" parent="RightArm"]
+[node name="HandMarker" type="MeshInstance3D" parent="RightArm" unique_id=158451189]
 visible = false
 mesh = SubResource("SphereMesh_hand")
 
-[node name="LeftFoot" type="MeshInstance3D" parent="."]
+[node name="LeftFoot" type="MeshInstance3D" parent="." unique_id=408382777]
 mesh = SubResource("BoxMesh_foot")
 
-[node name="RightFoot" type="MeshInstance3D" parent="."]
+[node name="RightFoot" type="MeshInstance3D" parent="." unique_id=1985907361]
 mesh = SubResource("BoxMesh_foot")
 
-[node name="RagdollRig" type="Node3D" parent="."]
+[node name="RagdollRig" type="Node3D" parent="." unique_id=1080499436]
 top_level = true
 visible = false
 script = ExtResource("4_ragdoll")
 
-[node name="Hips" type="RigidBody3D" parent="RagdollRig"]
-mass = 5.0
-collision_layer = 1
+[node name="Hips" type="RigidBody3D" parent="RagdollRig" unique_id=233586095]
 collision_mask = 5
+mass = 5.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Hips"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Hips" unique_id=556246685]
 shape = SubResource("BoxShape3D_hips")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Hips"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Hips" unique_id=1849034549]
 mesh = SubResource("BoxMesh_hips")
 
-[node name="Torso" type="RigidBody3D" parent="RagdollRig"]
-mass = 9.0
-collision_layer = 1
+[node name="Torso" type="RigidBody3D" parent="RagdollRig" unique_id=1678054710]
 collision_mask = 5
+mass = 9.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Torso"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Torso" unique_id=1968956357]
 shape = SubResource("CapsuleShape3D_limb")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Torso"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Torso" unique_id=1688879771]
 transform = Transform3D(1.1, 0, 0, 0, 1.5, 0, 0, 0, 1.1, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_limb")
 
-[node name="Head" type="RigidBody3D" parent="RagdollRig"]
-mass = 3.0
-collision_layer = 1
+[node name="Head" type="RigidBody3D" parent="RagdollRig" unique_id=150893158]
 collision_mask = 5
+mass = 3.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Head"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/Head" unique_id=1652289500]
 shape = SubResource("SphereShape3D_head")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Head"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/Head" unique_id=1397310468]
 mesh = SubResource("SphereMesh_head")
 
-[node name="ArmL" type="RigidBody3D" parent="RagdollRig"]
-mass = 2.0
-collision_layer = 1
+[node name="ArmL" type="RigidBody3D" parent="RagdollRig" unique_id=413753409]
 collision_mask = 5
+mass = 2.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/ArmL"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/ArmL" unique_id=2050225719]
 shape = SubResource("CapsuleShape3D_limb")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/ArmL"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/ArmL" unique_id=2053969180]
 transform = Transform3D(0.8, 0, 0, 0, 1.1, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_limb")
 
-[node name="ArmR" type="RigidBody3D" parent="RagdollRig"]
-mass = 2.0
-collision_layer = 1
+[node name="ArmR" type="RigidBody3D" parent="RagdollRig" unique_id=1295437092]
 collision_mask = 5
+mass = 2.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/ArmR"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/ArmR" unique_id=2131729672]
 shape = SubResource("CapsuleShape3D_limb")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/ArmR"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/ArmR" unique_id=2020520584]
 transform = Transform3D(0.8, 0, 0, 0, 1.1, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_limb")
 
-[node name="LegL" type="RigidBody3D" parent="RagdollRig"]
-mass = 4.0
-collision_layer = 1
+[node name="LegL" type="RigidBody3D" parent="RagdollRig" unique_id=652630559]
 collision_mask = 5
+mass = 4.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/LegL"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/LegL" unique_id=2129350823]
 shape = SubResource("CapsuleShape3D_limb")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/LegL"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/LegL" unique_id=1721182261]
 transform = Transform3D(0.9, 0, 0, 0, 1.25, 0, 0, 0, 0.9, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_limb")
 
-[node name="LegR" type="RigidBody3D" parent="RagdollRig"]
-mass = 4.0
-collision_layer = 1
+[node name="LegR" type="RigidBody3D" parent="RagdollRig" unique_id=423248118]
 collision_mask = 5
+mass = 4.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/LegR"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RagdollRig/LegR" unique_id=592734881]
 shape = SubResource("CapsuleShape3D_limb")
 
-[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/LegR"]
+[node name="Mesh" type="MeshInstance3D" parent="RagdollRig/LegR" unique_id=687447352]
 transform = Transform3D(0.9, 0, 0, 0, 1.25, 0, 0, 0, 0.9, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_limb")
 
-[node name="StateSync" type="MultiplayerSynchronizer" parent="."]
+[node name="StateSync" type="MultiplayerSynchronizer" parent="." unique_id=558984961]
 replication_interval = 0.05
